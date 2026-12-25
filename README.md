@@ -1,8 +1,8 @@
-![Voidrunner: your ship flies at the Heart of the Marrow](assets/story/5.jpg)
+<img src="assets/story/9.jpg" alt="Voidrunner flying through the Seam, with iron below and bone above" width="640">
 
 # Voidrunner
 
-Two worlds are closing on each other, and survivors are trapped in the gap. Fly the last rescue ship through three sectors, save their escape pods, and destroy the living thing that is pulling the worlds together.
+The moon Ossa is sinking onto the empty foundry world of Tarn, and the last ship out has been torn in half in the gap between them. You fly its only escort fighter. Save the survivors, and destroy the thing inside Ossa that is pulling the two worlds together.
 
 A 3D space combat game for desktop browsers.
 

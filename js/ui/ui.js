@@ -65,7 +65,7 @@ const radios = (name, label, opts) => `<fieldset class="row"><legend>${label}</l
 const screen = (id, title, body, cls = '') => `<div class="screen ${cls}" data-screen="${id}" role="dialog" aria-label="${title}" hidden>${body}</div>`;
 const panel = (title, body) => `<div class="panel"><h2>${title}</h2>${body}</div>`;
 
-const storyPage = ([title, text], i) => `<article class="page" ${i ? 'hidden' : ''}><img src="${new URL(`../../assets/story/${i + 1}.jpg`, import.meta.url).href}" alt="" ${i ? 'loading="lazy"' : ''}><div><h2>${title}</h2><p>${text}</p></div></article>`;
+const storyPage = ([title, ...text], i) => `<article class="page" ${i ? 'hidden' : ''}><img src="${new URL(`../../assets/story/${i + 1}.jpg`, import.meta.url).href}" alt="" ${i ? 'loading="lazy"' : ''}><div><h2>${title}</h2>${text.map((t) => `<p>${t}</p>`).join('')}</div></article>`;
 const SCREENS = [
   screen('story', 'The story', `<div data-f="pages" aria-live="polite">${STORY.map(storyPage).join('')}</div>
     <div class="storynav">${btn('storyNext', 'Next')}${btn('storyPrev', 'Back')}${btn('storyEnd', 'Skip')}<span data-f="storyAt"></span></div>`, 'story'),
@@ -73,7 +73,7 @@ const SCREENS = [
     <div class="loadbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div>
     <p class="loadline"><span data-f="loadLabel">Waking the engines</span><b data-f="loadPct">0%</b></p></div>`, 'solid'),
   screen('menu', 'Main menu', `${wordmark('wordmark')}
-    <p class="tagline">Rescue the survivors. Destroy the Heart. Get out before the worlds close.</p>
+    <p class="tagline">Save the survivors of the Meridian before two worlds close on them.</p>
     <nav class="menu">${btn('play', 'Fly')}${btn('difficulty', 'Difficulty <em data-f="diff"></em>')}${btn('howto', 'How to fly')}${btn('settings', 'Settings')}${btn('scores', 'High scores')}${btn('story', 'Story')}</nav>
     <p class="hint">Arrows choose, Enter selects. Mouse and gamepad work too.</p>`, 'menuscreen'),
   screen('difficulty', 'Difficulty', panel('Difficulty', `<div class="stack">${
@@ -81,7 +81,7 @@ const SCREENS = [
   }</div>${btn('back', 'Back', 'class="back"')}`)),
   screen('howto', 'How to fly', panel('How to fly', `<div class="howto">
     <ul>
-      <li><b class="gold">Save the Embers,</b> the gold escape pods. Reapers lift them to the ceiling. Kill the Reaper, then catch the pod.</li>
+      <li><b class="gold">Save the Ember Pods.</b> There is a survivor in each. Reapers lift them to the ceiling: kill the Reaper, then catch the pod.</li>
       <li><b>Skim</b> the floor, ceiling and obstacles to fill Flux. Spend a full bar on <b>Voidbreak</b>: time slows and bullets die.</li>
       <li><b>Paint</b> targets by holding the seeker trigger, release to launch.</li>
       <li><b>Roll</b> through fire to throw it back.</li>
@@ -201,9 +201,9 @@ export class UI {
     if (playing && (was === 'menu' || was === 'gameover' || was === 'victory' || was === null || was === 'loading')) this.#resetHud();
     if (name === 'menu' || name === 'gameover' || name === 'victory') this.#clearNotices();
     if (name === 'refit') this.#fillRefit(data);
-    const n = data?.embersSaved || 0, people = n === 1 ? 'One Ember' : `${num(n)} Embers`;
-    if (name === 'gameover') this.f.overStory.textContent = n ? `${people} got out because of you. The Seam is still closing.` : 'The Embers are still out there, and the Seam is still closing.';
-    if (name === 'victory') this.f.winStory.textContent = `The worlds have stopped moving. ${n ? `${people} ${n === 1 ? 'is' : 'are'} going home.` : 'But no Embers came home with you.'}`;
+    const n = data?.embersSaved || 0, people = n === 1 ? 'One person' : `${num(n)} people`;
+    if (name === 'gameover') this.f.overStory.textContent = n ? `${people} will live because of you. The rest are still down there, and the Seam is closing.` : 'The survivors are still down there, and the Seam is closing.';
+    if (name === 'victory') this.f.winStory.textContent = `The Marrow is dead and the Seam has stopped closing. ${n ? `${people} ${n === 1 ? 'is' : 'are'} on the way to Halden with you.` : 'But you are going on to Halden alone.'}`;
     if (name === 'gameover') this.#fillResult(this.f.overStats, this.f.overRank, data);
     if (name === 'victory') this.#fillResult(this.f.winStats, this.f.winRank, data);
     if (name === 'error') this.f.errorText.textContent = String(data?.message ?? data ?? 'Unknown error');
@@ -245,7 +245,7 @@ export class UI {
   /** Leaving the story, by the last page, Skip or Esc. The first time, that starts the run the player asked for. */
   #storyEnd() {
     const then = this.storyThen; this.storyThen = null;
-    setSetting('storySeen', true);
+    setSetting('storySeen', 2) /* 2: the rewritten story, so players of the first version see it once */;
     if (then) then(); else this.#back();
   }
 
@@ -272,8 +272,8 @@ export class UI {
   }
 
   #fillResult(list, rankEl, d = {}) {
-    const rows = [['Score', num(d.score)], ['Best', num(Math.max(d.best || 0, d.score || 0))], ['Embers saved', num(d.embersSaved)],
-      ['Embers lost', num(d.embersLost)], ['Kills', num(d.kills)], ['Time', clock(d.time)]];
+    const rows = [['Score', num(d.score)], ['Best', num(Math.max(d.best || 0, d.score || 0))], ['Survivors saved', num(d.embersSaved)],
+      ['Survivors lost', num(d.embersLost)], ['Kills', num(d.kills)], ['Time', clock(d.time)]];
     if (d.depth) rows.push(['Descents', num(d.depth)]);       // depth counts "descend again" loops
     list.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     rankEl.textContent = d.rank === 1 ? 'A new best run.' : d.rank ? `Number ${d.rank} on the table.` : '';
@@ -282,7 +282,7 @@ export class UI {
   #fillScores() {
     const list = getScores();
     if (!list.length) { this.f.table.innerHTML = '<p class="status">No runs recorded yet. Fly one.</p>'; return; }
-    this.f.table.innerHTML = `<table><thead><tr><th scope="col">Rank</th><th scope="col">Score</th><th scope="col">Embers</th><th scope="col">Sector</th><th scope="col">Difficulty</th><th scope="col">Date</th></tr></thead><tbody></tbody></table>`;
+    this.f.table.innerHTML = `<table><thead><tr><th scope="col">Rank</th><th scope="col">Score</th><th scope="col">Saved</th><th scope="col">Sector</th><th scope="col">Difficulty</th><th scope="col">Date</th></tr></thead><tbody></tbody></table>`;
     const body = this.f.table.querySelector('tbody');
     list.forEach((e, i) => {
       const tr = body.insertRow();
@@ -391,7 +391,7 @@ export class UI {
     switch (act) {
       case 'play': {
         const go = () => this.cb.onStart?.(settings.difficulty);
-        if (settings.storySeen) go(); else { this.storyThen = go; this.#open('story'); }
+        if (settings.storySeen === 2) go(); else { this.storyThen = go; this.#open('story'); }
         break;
       }
       case 'storyNext': if (this.page < STORY.length - 1) this.#storyPage(this.page + 1); else this.#storyEnd(); break;
@@ -555,7 +555,7 @@ export class UI {
     // embersActive = Embers off the floor (lifted or falling).
     this.#set('lifting', s.embersActive || 0, (n) => {
       el.embers.classList.toggle('alarmed', n > 0);
-      el.alarm.textContent = n > 1 ? `${n} Embers in danger` : n ? 'An Ember is in danger' : '';
+      el.alarm.textContent = n > 1 ? `${n} Ember Pods in danger` : n ? 'An Ember Pod is in danger' : '';
     });
 
     this.#text('sectorName', s.sectorName || '');

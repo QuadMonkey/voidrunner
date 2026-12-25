@@ -515,7 +515,7 @@ class Cantor extends Boss {
   }
   think(dt) {
     const c0 = this.core;
-    if (this.phase === 1 && c0.hp < c0.hpMax * CANTOR.verse2) this.setPhase(2, 'The Heart is calling Reapers to feed it', 'hull');
+    if (this.phase === 1 && c0.hp < c0.hpMax * CANTOR.verse2) this.setPhase(2, 'The Heart is sending Reapers for more survivors', 'hull');
     else if (this.phase === 2 && c0.hp < c0.hpMax * CANTOR.last) this.setPhase(3, 'The Heart is tearing itself apart', 'core');
     c0.expose(this.open > 0.55);
     this.cycle += dt;

@@ -108,12 +108,12 @@ export class Game {
     this.cam.shake(e.size * 0.07); emit('kill', { type: e.type, pos: e.pos, score: e.scoreValue });
     if (Math.random() < 0.02 * e.size) this.embers.drop('flux', e.pos);
   }
-  onEmber(caught, pos) {
+  onEmber(caught, pos, taken) {
     const p = this.player;
     if (caught) {
       const twice = p.refits.has('cradle') ? 2 : 1; this.saved++; this.addScore(500 * twice * Math.floor(this.chain)); this.addChain(0.5); p.heal(8 * twice); p.addFlux(0.08);
-      this.audio.play('emberCatch'); this.vfx.explosion(pos, p.vel, 0.9, 'ember'); this.vfx.flash(pos, 0xffc060, 300, 60, 0.35); this.ui.toast('Ember rescued', 'good');
-    } else { this.lost++; this.audio.play('emberLost', pos); this.ui.toast('Ember lost to the Marrow', 'bad'); }
+      this.audio.play('emberCatch'); this.vfx.explosion(pos, p.vel, 0.9, 'ember'); this.vfx.flash(pos, 0xffc060, 300, 60, 0.35); this.ui.toast('Survivor rescued', 'good');
+    } else { this.lost++; this.audio.play('emberLost', pos); this.ui.toast(taken ? 'Survivor taken. A Ravager is coming' : 'You missed the pod. Survivor lost', 'bad'); }
     emit('ember', { state: caught ? 'caught' : 'lost', pos });
   }
   onPickup(kind, pos) {

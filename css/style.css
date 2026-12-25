@@ -310,16 +310,18 @@ th:nth-child(5), td:nth-child(5) { text-align: left; padding-left: 1.6rem; }
   background: rgb(8 11 13 / .72); border-bottom: 2px solid var(--orange); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .hint.on { opacity: 1; }
 
-.story { background: var(--soot); }
-.story .page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: drift 14s ease-out both; }
-.story .page::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(6 9 11 / .96) 12%, rgb(6 9 11 / .72) 38%, transparent 68%); }
-.story .page > div { position: absolute; z-index: 1; left: 6rem; bottom: 8.6rem; width: min(50rem, calc(100% - 8rem)); }
-.story .page h2 { font-size: 2.6rem; margin-bottom: .7rem; }
-.story .page p { font: 1.4rem/1.55 var(--voice); }
-.storynav { position: absolute; z-index: 2; left: 6rem; bottom: 3.6rem; display: flex; gap: .8rem; align-items: center; }
+.story { background: var(--soot); text-shadow: none; }
+.story .page img { position: absolute; right: 0; top: 0; width: 60%; height: 100%; object-fit: cover; }
+.story .page > div { position: absolute; left: 5rem; top: 46%; translate: 0 -50%; width: calc(40% - 8rem); max-height: calc(100% - 12rem); overflow-y: auto; }
+.story .page h2 { font-size: 3rem; margin-bottom: 1.4rem; }
+.story .page p { font: 1.36rem/1.6 var(--voice); }
+.story .page p + p { margin-top: 1.1rem; }
+.storynav { position: absolute; left: 5rem; bottom: 3.6rem; display: flex; gap: .8rem; align-items: center; }
 .storynav button { padding: .45rem 1.3rem; border: 1px solid var(--line); font-size: 1.15rem; }
 .storynav button:focus { background: rgb(236 230 212 / .14); border-color: var(--orange); }
 .storynav span { margin-left: .8rem; color: var(--ash); }
-@keyframes drift { from { scale: 1.07; } to { scale: 1; } }
-@media (prefers-reduced-motion: reduce) { .story .page img { animation: none; } }
-@media (max-width: 900px) { .story .page > div, .storynav { left: 2rem; } }
+@media (max-aspect-ratio: 5/4) {
+  .story .page img { width: 100%; height: 46%; }
+  .story .page > div { left: 2rem; top: 49%; translate: none; width: calc(100% - 4rem); max-height: calc(51% - 8rem); }
+  .storynav { left: 2rem; bottom: 2rem; }
+}

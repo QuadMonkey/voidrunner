@@ -60,7 +60,7 @@ export class Embers {
   drop(kind, pos, rel) { this.picks.push(new Pickup(this.g, kind, pos, rel)); }
   pickupAhead(kind) { const { player: p, world: w } = this.g, z = p.pos.z - 330; this.drop(kind, a.set((Math.random() - 0.5) * 60, (w.floorAt(z) + w.ceilAt(z)) / 2, z)); }
   save(e) { e.dead = true; this.g.onEmber(true, e.pos); }
-  lose(e) { e.dead = true; this.g.onEmber(false, e.pos); }
+  lose(e, taken = false) { e.dead = true; this.g.onEmber(false, e.pos, taken); }
   update(dt) {
     for (const k of ['list', 'picks']) {
       for (const e of this[k]) if (!e.dead) e.update(dt);

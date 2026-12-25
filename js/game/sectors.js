@@ -1,7 +1,7 @@
 // Authored content. Section lengths are in 48 m segments (about half a second each at cruise). Wave times are seconds of flight at cruise speed.
 export const SECTORS = [
   {
-    name: 'IRONVEIL', sub: 'The Meridian broke up here. Find its survivors.', warn: ['THE WAY IS GUARDED', 'Something is blocking the Seam ahead'], bossSub: 'The Marrow\'s gatekeeper', music: 'sector1', boss: 'warden', length: 316, gap: 58,
+    name: 'IRONVEIL', sub: 'The last city on Tarn. The Meridian came down here', warn: ['THE WAY IS GUARDED', 'Something is blocking the Seam ahead'], bossSub: 'The Marrow\'s gatekeeper', music: 'sector1', boss: 'warden', length: 316, gap: 58,
     look: {
       fog: 0x233840, low: 0x1d1a17, high: 0x3a5054, glow: 0xcfe6de, density: 0.00225,
       sun: 0xd8efe8, sunI: 3.0, sky: 0x8fb4b8, ground: 0x5a3a20, hemi: 1.0, env: 0.75,
@@ -34,7 +34,7 @@ export const SECTORS = [
     ],
   },
   {
-    name: 'THE CRUCIBLE', sub: 'Old furnaces between the worlds, still burning', warn: ['MOVEMENT ON THE CEILING', 'Something large is climbing towards you'], bossSub: 'She breeds the Marrow\'s swarm', music: 'sector2', boss: 'mother', length: 336, gap: 52,
+    name: 'THE CRUCIBLE', sub: 'Tarn\'s great furnaces, where the Marrow breeds its swarm', warn: ['MOVEMENT ON THE CEILING', 'Something large is climbing towards you'], bossSub: 'Every Mite in the swarm came from her', music: 'sector2', boss: 'mother', length: 336, gap: 52,
     look: {
       fog: 0x1f1917, low: 0x4a1a0a, high: 0x17161a, glow: 0xc8602c, density: 0.0024,
       sun: 0xffd9bc, sunI: 2.6, sky: 0x5a5a66, ground: 0xb0481c, hemi: 1.0, env: 0.7,
@@ -66,7 +66,7 @@ export const SECTORS = [
     ],
   },
   {
-    name: 'THE MARROW', sub: 'You are inside the living world now', warn: ['THE HEART IS AHEAD', 'Destroy it and the Seam stops closing'], bossSub: 'End it', music: 'sector3', boss: 'cantor', length: 356, gap: 46,
+    name: 'OSSA', sub: 'You are inside the shell. The Heart is close', warn: ['THE HEART IS AHEAD', 'Destroy it and the Seam stops closing'], bossSub: 'It drives everything the Marrow does', music: 'sector3', boss: 'cantor', length: 356, gap: 46,
     look: {
       fog: 0xc2c6ca, low: 0x5a6880, high: 0xe4e1d8, glow: 0xfff0d6, density: 0.0027,
       sun: 0xfff0dc, sunI: 3.4, sky: 0xdcdfe4, ground: 0x4a5670, hemi: 1.7, env: 0.9,

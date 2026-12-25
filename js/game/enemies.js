@@ -117,7 +117,7 @@ export class Reaper extends Enemy {
       this.progress = k;
       this.node('HP_tractor', a); this.beam.set(a, e.pos, 0.7 + 0.3 * Math.sin(this.t * 22)); this.sound.move(this.pos);
       if (k >= 1) { // absorbed: the Marrow turns the survivor into a Ravager
-        g.embers.lose(e); this.ember = null; this.release();
+        g.embers.lose(e, true); this.ember = null; this.release();
         g.vfx.explosion(this.pos, this.vel, 1.4, 'ember');
         this.alive = false; this.gone = true;
         g.enemies.add(new Ravager(g, this.x, this.y - 3, this.rel));
